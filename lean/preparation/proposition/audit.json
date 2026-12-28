@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The threshold zero case admits the one-vertex tree and an immediate sink at time zero.",
+      "clause": "diameter",
+      "conclusion": "The diameters must be unbounded over the selected family.",
+      "definitions": "Graph order and protocol may vary with the threshold.",
+      "dependencies": "Natural thresholds from the source asymptotic reading.",
+      "hypotheses": "No relation between order and threshold is imposed.",
+      "nonvacuity": "The singleton and known stars show that low thresholds are meaningful.",
+      "quantifiers": "Every nonnegative integer threshold is quantified before choosing a graph.",
+      "scope_and_credit": "Section 6 question (a), pages 22 and 14 of third and first editions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The distance witness forces the vertex type to be inhabited.",
+      "clause": "distance",
+      "conclusion": "A witnessed distance at least the threshold is equivalent to the finite diameter lower bound.",
+      "definitions": "Graph distance is shortest path length, with a connected tree.",
+      "dependencies": "Mathlib graph distance and finiteness.",
+      "hypotheses": "Tree connectivity eliminates disconnected distance conventions.",
+      "nonvacuity": "Paths provide large distance witnesses without assuming mixing.",
+      "quantifiers": "Two vertices are existentially quantified within each graph.",
+      "scope_and_credit": "Question (a) and the ordinary tree reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton is a legitimate tree, and the distance witness excludes empty graphs.",
+      "clause": "tree",
+      "conclusion": "The family remains inside the finite trees.",
+      "definitions": "The tree predicate is connected and acyclic. The adjacency matrix is unweighted.",
+      "dependencies": "Mathlib simple graph and adjacency matrix; the star theorem is background.",
+      "hypotheses": "For trees orientation phases, where relevant, can be removed by diagonal vertex phases; the unweighted ordinary tree is the natural case of the source star question.",
+      "nonvacuity": "Theorem 2 supplies stars of all orders at diameter at most two.",
+      "quantifiers": "For each threshold a finite simple graph on a finite label type is selected.",
+      "scope_and_credit": "Theorem 2 in Section 3.1 gives the star case used before Section 6 question (a).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A sink performs the final walk. A controller without a sink gives zero success by each finite depth, proved in Lean.",
+      "clause": "protocol",
+      "conclusion": "The same protocol works from every vertex.",
+      "definitions": "History determines a real walk duration and either a measured vertex or a sink. The two bit histories receive the complementary projections.",
+      "dependencies": "Mathlib exponential, matrix and complex amplitudes.",
+      "hypotheses": "The source permits real durations. A controller cannot inspect a hidden initial label; only its observed outcome history is available.",
+      "nonvacuity": "The paper star construction and the exact one-vertex immediate-sink calculation.",
+      "quantifiers": "The controller is existentially fixed before quantifying over every basis vertex.",
+      "scope_and_credit": "Definitions 2 to 4 and their computation paragraph. The reference on measured transfer supplies inspiration only.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One-coordinate support in dimension at least two is rejected; immediate one-vertex sink accepts.",
+      "clause": "flat",
+      "conclusion": "The test exactly captures flatness of normalized positive outputs, confirmed by Lean.",
+      "definitions": "Lean compares each squared amplitude times the order with the total squared norm.",
+      "dependencies": "Complex squared modulus and the normalization calculation. The finite branch bounds use actual unitary conservation.",
+      "hypotheses": "For a positive branch, division by its squared norm gives the normalized equal probabilities. Zero branch contributes zero.",
+      "nonvacuity": "All positive uniform states have weight counted.",
+      "quantifiers": "Each returned branch must satisfy equality in every coordinate.",
+      "scope_and_credit": "Flatness definition on page 5 and Definition 4 on page 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Depth zero has success zero; never terminating returns zero at every finite depth.",
+      "clause": "halting",
+      "conclusion": "The recursion gives a monotone bounded success probability. Limit one consumes all initial weight; every finite accumulated incorrect output has exactly zero weight, proved independently.",
+      "definitions": "At a sink flat weight is returned. At an internal history the two disjoint outcome weights add.",
+      "dependencies": "Mathlib limits, finite sums and matrix exponential.",
+      "hypotheses": "Walk preserves branch weight, and the projections partition it. Both facts are checked in Lean.",
+      "nonvacuity": "Immediate one-vertex sink has weight one at every positive depth.",
+      "quantifiers": "For each initial vertex, the finite success depth tends to one.",
+      "scope_and_credit": "Definition 4, footnote 1 and page 6 computation paragraph. No running-time upper bound was specified.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2e356310a0bc796fe84fa483cbc4f32b2b48220e3ef138f57e4bf188ded667a6",
+  "repository": "lean4human/L4H-20261228-042554-E580-ProbabilisticUniformMixingOnTreesOfUnboundedDiameter",
+  "reviewer_operation": "site-review-CDGIPMaUb_HGZaLNAy4riCnNITn_U2K7JhzErZXTnhM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The assigned child is the first question of Section 6. The row retains the unbounded diameter witness, the tree requirement, common controller for every basis vertex, exact final state requirement and almost sure termination. Questions (b) and (c) concern different sibling themes on the same page. Definition 3 has a textual overlap between its no-arc sink provision and its two-arc provision. The latter must apply only to non-sinks, as the computation paragraph and Definition 2 make clear. The history formulation carries no artificial bound on the running time. If finite controller graphs are required, the submitted review scope explains a restart through one fixed successful transcript: on a connected tree a common sufficiently small time has nonzero amplitude to the transcript initial vertex from every vertex, as the leading shortest-walk coefficient is nonzero. The uniform positive restart chance on a finite graph gives a finite controller with finite expectation. This argument was independently checked at the mathematical level; the Lean checks here establish the probability accounting rather than the common-time restart theorem.",
+  "source_digest": "ce7ce250c817abbdea894bd072266a770469be6dffe44d79208ccdaea31041e8",
+  "target_id": "proposition"
+}

@@ -12,23 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "0dd03afab7c56191aaceb1e93b2bba8abdfedc19978b48b2a66424c5b45c4349",
-      "source": {
-        "revision": "45bcd7924bd94b65ef12b09452cfc09a23498e1e",
-        "path": "README.md",
-        "sha256": "ce7ce250c817abbdea894bd072266a770469be6dffe44d79208ccdaea31041e8",
-        "authors": [
-          "Luke Levine",
-          "Jessy Jacob Mesapam",
-          "Benjamin Mustico",
-          "Christino Tamon",
-          "Gabriel Tucker",
-          "Hanmeng Zhan"
-        ],
-        "locator": "Section 6, page 22, question (a) about high-diameter trees",
-        "prior_credit": "Levine, Mesapam, Mustico, Tamon, Tucker and Zhan proposed the tree question and gave the star protocol. Xie, Kay and Tamon used partial measurement and repetition for perfect transfer."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $d\\geq 0$, is there a finite simple undirected tree of diameter at least $d$ and a single protocol of stopped quantum walks on it that, from every vertex basis state, halts with probability one and outputs a flat state?",
@@ -40,7 +23,48 @@
           "title": "直径任意大的树能否实现概率式均匀混合？",
           "value": "答案可以判定，在端点距离任意大的树上，能否利用测量使输出态在各顶点的探测概率完全相等。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At zero visits no success has occurred. An immediate sink performs exactly one walk. A controller with no reachable sink has zero success at every depth. A two-coordinate vector supported at one position has zero flat weight, while equal unit coordinates have weight two before normalization.",
+        "correspondence": {
+          "conclusion": "The recursion counts only the probability of already terminating with a flat state by the visit bound. The limit one gives almost sure termination and excludes every incorrect output branch of positive weight. There is no mixing criterion based on averaging incorrect outputs.",
+          "correspondence": "An unnormalized branch has squared norm equal to its probability by induction from equations (3) and (4). Unitary steps preserve that norm. The two complementary projections split its square additively. Zero branches contribute nothing. For a positive branch, multiplying every squared coordinate by the vertex count and comparing to the squared norm tests exactly the flatness of its normalized state. Disjoint finite termination histories exhaust the event of returning a correct answer.",
+          "definitions": "Unfold Definition 3 from the unique source. A list stores past outcomes newest first. Each reachable list gives a real walk time and either a sink or a vertex to test. Sinks perform the final walk. The two outgoing arcs of clause 5 apply to non-sinks as required by clauses 1 to 3 and the computation paragraph. A repeated controller node simply repeats its label at the corresponding histories.",
+          "hypotheses": "The ordinary unweighted tree uses its adjacency matrix and the negative imaginary exponential. The protocol is chosen before the initial basis vertex. Its labels see the outcomes alone. The two child vectors delete or retain the tested coordinate respectively.",
+          "reviewer": "site-review-CDGIPMaUb_HGZaLNAy4riCnNITn_U2K7JhzErZXTnhM",
+          "scope": "Histories allow repeated tests without a fixed time bound. Even a finite controller with finite expected time gives the same existence question. Any successful protocol has a finite positive-probability transcript from some basis vertex. On a connected tree, one common small positive walk time has nonzero entries to that vertex from every vertex, by the leading shortest-walk term. Measure in the vertex basis by successive zero-time tests, walk, then test for that start. Follow the fixed transcript on success. Restart on any deviation. Finitely many vertices give a uniform positive success probability per bounded round, hence finite expectation. Global phase does not affect the tests.",
+          "source_statement": "High diameter is read as unbounded diameter across finite trees, with no prescribed growth relative to their orders. Two vertices at distance at least the threshold witness the condition. The graph and the protocol may depend on the threshold."
+        },
+        "dependencies": "Mathlib supplies simple trees, graph distance, the complex matrix exponential, finite sums and limits. The star result is background only. No assertion about the existence or nonexistence of a successful walk is used as a hypothesis.",
+        "domains": "Finite labeled vertices suffice up to relabeling. The distance witness excludes the empty tree. Amplitudes are complex and all evolution times are real. The visit bound is a natural number.",
+        "evidence": {
+          "audit_sha256": "454a1387e5fad30a5ef5e1824f292f056441ae9006b71164c2dd3d66be5721dd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2e356310a0bc796fe84fa483cbc4f32b2b48220e3ef138f57e4bf188ded667a6"
+        },
+        "nonvacuity": "The one-vertex tree admits an immediate sink at time zero. Stars of arbitrary order satisfy the protocol condition by Theorem 2 and have diameter at most two. Paths supply the distance witnesses without assuming any mixing property.",
+        "preparer": "site-publication-45bcd7924bd94b65ef12b09452cfc09a23498e1e",
+        "reviewer": "site-review-CDGIPMaUb_HGZaLNAy4riCnNITn_U2K7JhzErZXTnhM",
+        "source_sha256": "ce7ce250c817abbdea894bd072266a770469be6dffe44d79208ccdaea31041e8",
+        "target_digest": "0dd03afab7c56191aaceb1e93b2bba8abdfedc19978b48b2a66424c5b45c4349"
+      },
+      "source": {
+        "authors": [
+          "Luke Levine",
+          "Jessy Jacob Mesapam",
+          "Benjamin Mustico",
+          "Christino Tamon",
+          "Gabriel Tucker",
+          "Hanmeng Zhan"
+        ],
+        "locator": "Section 6, page 22, question (a) about high-diameter trees",
+        "path": "README.md",
+        "prior_credit": "Levine, Mesapam, Mustico, Tamon, Tucker and Zhan proposed the tree question and gave the star protocol. Xie, Kay and Tamon used partial measurement and repetition for perfect transfer.",
+        "revision": "45bcd7924bd94b65ef12b09452cfc09a23498e1e",
+        "sha256": "ce7ce250c817abbdea894bd072266a770469be6dffe44d79208ccdaea31041e8"
+      },
+      "state": "ready",
+      "target_digest": "0dd03afab7c56191aaceb1e93b2bba8abdfedc19978b48b2a66424c5b45c4349"
     }
   }
 }

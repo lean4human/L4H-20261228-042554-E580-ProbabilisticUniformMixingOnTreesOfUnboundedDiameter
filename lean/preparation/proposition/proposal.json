@@ -1,0 +1,110 @@
+{
+  "clauses": [
+    {
+      "excerpt": "high-diameter",
+      "id": "diameter",
+      "lean_fragment": "∀ d : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "high-diameter trees",
+      "id": "distance",
+      "lean_fragment": "∃ x y, d ≤ G.dist x y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "trees",
+      "id": "tree",
+      "lean_fragment": "G.IsTree",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "probabilistic uniform mixing",
+      "id": "protocol",
+      "lean_fragment": "∃ P : WalkController n, ∀ a : Fin n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "uniform mixing",
+      "id": "flat",
+      "lean_fragment": "if ∀ i, (n : ℝ) * Complex.normSq (ψ i) = branchWeight ψ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "probabilistic uniform mixing",
+      "id": "halting",
+      "lean_fragment": "Filter.atTop (nhds 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-45bcd7924bd94b65ef12b09452cfc09a23498e1e",
+  "reading": {
+    "en": {
+      "contribution": "A history of binary outcomes determines each walk and test. Keeping the probability inside the vector lets us check exact flatness even when some outcomes have zero probability.",
+      "credit": "The six authors posed the question after constructing a protocol for stars. They point to earlier work on measured transfer by Xie, Kay and Tamon.",
+      "motivation": "A star can have many leaves while any two leaves remain just two edges apart. What happens if the tree must span ever larger distances?",
+      "statement": "For every integer $d\\geq 0$, is there a finite simple undirected tree of diameter at least $d$ and a single protocol of stopped quantum walks on it that, from every vertex basis state, halts with probability one and outputs a flat state?",
+      "title": "Can trees of arbitrarily large diameter admit probabilistic uniform mixing?"
+    },
+    "zh": {
+      "contribution": "每次游走和测量都由先前的二元结果决定。保留未归一化的向量，可以直接核算成功概率，避免在零概率分支上做除法。",
+      "credit": "六位作者在构造星图协议后提出此问。他们还提到了 Xie、Kay 和 Tamon 利用测量实现态传输的工作。",
+      "motivation": "星图可以有许多叶子，但任意两片叶子之间只有两条边。如果要求树上的距离越来越大，还能做到均匀混合吗？",
+      "statement": "对每个整数 $d\\geq 0$，是否存在一棵直径至少为 $d$ 的有限简单无向树，以及树上的一个允许在顶点上测量的量子游走协议，使得从任意顶点基态出发，该协议都以概率一终止并输出各分量等模的量子态？",
+      "title": "直径任意大的树能否实现概率式均匀混合？"
+    }
+  },
+  "repository": "lean4human/L4H-20261228-042554-E580-ProbabilisticUniformMixingOnTreesOfUnboundedDiameter",
+  "review_scope": {
+    "boundary_cases": "At zero visits no success has occurred. An immediate sink performs exactly one walk. A controller with no reachable sink has zero success at every depth. A two-coordinate vector supported at one position has zero flat weight, while equal unit coordinates have weight two before normalization.",
+    "correspondence": {
+      "conclusion": "The recursion counts only the probability of already terminating with a flat state by the visit bound. The limit one gives almost sure termination and excludes every incorrect output branch of positive weight. There is no mixing criterion based on averaging incorrect outputs.",
+      "correspondence": "An unnormalized branch has squared norm equal to its probability by induction from equations (3) and (4). Unitary steps preserve that norm. The two complementary projections split its square additively. Zero branches contribute nothing. For a positive branch, multiplying every squared coordinate by the vertex count and comparing to the squared norm tests exactly the flatness of its normalized state. Disjoint finite termination histories exhaust the event of returning a correct answer.",
+      "definitions": "Unfold Definition 3 from the unique source. A list stores past outcomes newest first. Each reachable list gives a real walk time and either a sink or a vertex to test. Sinks perform the final walk. The two outgoing arcs of clause 5 apply to non-sinks as required by clauses 1 to 3 and the computation paragraph. A repeated controller node simply repeats its label at the corresponding histories.",
+      "hypotheses": "The ordinary unweighted tree uses its adjacency matrix and the negative imaginary exponential. The protocol is chosen before the initial basis vertex. Its labels see the outcomes alone. The two child vectors delete or retain the tested coordinate respectively.",
+      "reviewer": "site-review-CDGIPMaUb_HGZaLNAy4riCnNITn_U2K7JhzErZXTnhM",
+      "scope": "Histories allow repeated tests without a fixed time bound. Even a finite controller with finite expected time gives the same existence question. Any successful protocol has a finite positive-probability transcript from some basis vertex. On a connected tree, one common small positive walk time has nonzero entries to that vertex from every vertex, by the leading shortest-walk term. Measure in the vertex basis by successive zero-time tests, walk, then test for that start. Follow the fixed transcript on success. Restart on any deviation. Finitely many vertices give a uniform positive success probability per bounded round, hence finite expectation. Global phase does not affect the tests.",
+      "source_statement": "High diameter is read as unbounded diameter across finite trees, with no prescribed growth relative to their orders. Two vertices at distance at least the threshold witness the condition. The graph and the protocol may depend on the threshold."
+    },
+    "dependencies": "Mathlib supplies simple trees, graph distance, the complex matrix exponential, finite sums and limits. The star result is background only. No assertion about the existence or nonexistence of a successful walk is used as a hypothesis.",
+    "domains": "Finite labeled vertices suffice up to relabeling. The distance witness excludes the empty tree. Amplitudes are complex and all evolution times are real. The visit bound is a natural number.",
+    "nonvacuity": "The one-vertex tree admits an immediate sink at time zero. Stars of arbitrary order satisfy the protocol condition by Theorem 2 and have diameter at most two. Paths supply the distance witnesses without assuming any mixing property.",
+    "preparer": "site-publication-45bcd7924bd94b65ef12b09452cfc09a23498e1e",
+    "reviewer": "site-review-CDGIPMaUb_HGZaLNAy4riCnNITn_U2K7JhzErZXTnhM",
+    "source_sha256": "ce7ce250c817abbdea894bd072266a770469be6dffe44d79208ccdaea31041e8",
+    "target_digest": "0dd03afab7c56191aaceb1e93b2bba8abdfedc19978b48b2a66424c5b45c4349"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Luke Levine",
+      "Jessy Jacob Mesapam",
+      "Benjamin Mustico",
+      "Christino Tamon",
+      "Gabriel Tucker",
+      "Hanmeng Zhan"
+    ],
+    "locator": "Section 6, page 22, question (a) about high-diameter trees",
+    "path": "README.md",
+    "prior_credit": "Levine, Mesapam, Mustico, Tamon, Tucker and Zhan proposed the tree question and gave the star protocol. Xie, Kay and Tamon used partial measurement and repetition for perfect transfer.",
+    "revision": "45bcd7924bd94b65ef12b09452cfc09a23498e1e",
+    "sha256": "ce7ce250c817abbdea894bd072266a770469be6dffe44d79208ccdaea31041e8"
+  },
+  "source_digest": "ce7ce250c817abbdea894bd072266a770469be6dffe44d79208ccdaea31041e8",
+  "sources": {
+    "README.md": {
+      "sha256": "ce7ce250c817abbdea894bd072266a770469be6dffe44d79208ccdaea31041e8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Normed.Algebra.Exponential\nimport Mathlib.Analysis.Complex.Basic\nimport Mathlib.Topology.Instances.Matrix\nimport Mathlib.Combinatorics.SimpleGraph.AdjMatrix\nimport Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.Metric\n\nopen scoped Classical\n\nabbrev WalkVector (n : ℕ) := Fin n → ℂ\nabbrev WalkController (n : ℕ) := List Bool → ℝ × Option (Fin n)\n\nnoncomputable def treeStep {n : ℕ} (G : SimpleGraph (Fin n))\n    (t : ℝ) (ψ : WalkVector n) : WalkVector n :=\n  (NormedSpace.exp (((-Complex.I) * (t : ℂ)) • G.adjMatrix ℂ)).mulVec ψ\n\nnoncomputable def branchWeight {n : ℕ} (ψ : WalkVector n) : ℝ :=\n  ∑ i, Complex.normSq (ψ i)\n\nnoncomputable def flatWeight {n : ℕ} (ψ : WalkVector n) : ℝ :=\n  if ∀ i, (n : ℝ) * Complex.normSq (ψ i) = branchWeight ψ\n  then branchWeight ψ else 0\n\nnoncomputable def successBy {n : ℕ} (G : SimpleGraph (Fin n)) (P : WalkController n) :\n    ℕ → List Bool → WalkVector n → ℝ\n  | 0, _, _ => 0\n  | k + 1, h, ψ =>\n    let φ := treeStep G (P h).1 ψ\n    match (P h).2 with\n    | none => flatWeight φ\n    | some a =>\n      successBy G P k (false :: h) (fun i => if i = a then 0 else φ i) +\n      successBy G P k (true :: h) (fun i => if i = a then φ i else 0)\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, ∃ (n : ℕ) (G : SimpleGraph (Fin n)), G.IsTree ∧\n    (∃ x y, d ≤ G.dist x y) ∧\n    ∃ P : WalkController n, ∀ a : Fin n,\n      Filter.Tendsto (fun k => successBy G P k [] (fun i => if i = a then 1 else 0))\n        Filter.atTop (nhds 1)\n\n",
+    "state": "preparing",
+    "target_digest": "0dd03afab7c56191aaceb1e93b2bba8abdfedc19978b48b2a66424c5b45c4349"
+  },
+  "target_id": "proposition"
+}
