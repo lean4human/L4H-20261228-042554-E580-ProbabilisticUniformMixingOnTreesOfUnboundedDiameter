@@ -9,5 +9,38 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261228-042554-E580-ProbabilisticUniformMixingOnTreesOfUnboundedDiameter",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "0dd03afab7c56191aaceb1e93b2bba8abdfedc19978b48b2a66424c5b45c4349",
+      "source": {
+        "revision": "45bcd7924bd94b65ef12b09452cfc09a23498e1e",
+        "path": "README.md",
+        "sha256": "ce7ce250c817abbdea894bd072266a770469be6dffe44d79208ccdaea31041e8",
+        "authors": [
+          "Luke Levine",
+          "Jessy Jacob Mesapam",
+          "Benjamin Mustico",
+          "Christino Tamon",
+          "Gabriel Tucker",
+          "Hanmeng Zhan"
+        ],
+        "locator": "Section 6, page 22, question (a) about high-diameter trees",
+        "prior_credit": "Levine, Mesapam, Mustico, Tamon, Tucker and Zhan proposed the tree question and gave the star protocol. Xie, Kay and Tamon used partial measurement and repetition for perfect transfer."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $d\\geq 0$, is there a finite simple undirected tree of diameter at least $d$ and a single protocol of stopped quantum walks on it that, from every vertex basis state, halts with probability one and outputs a flat state?",
+          "title": "Can trees of arbitrarily large diameter admit probabilistic uniform mixing?",
+          "value": "An answer would tell us whether measurements can produce exactly equal detection probabilities across trees whose endpoints are arbitrarily far apart."
+        },
+        "zh": {
+          "statement": "对每个整数 $d\\geq 0$，是否存在一棵直径至少为 $d$ 的有限简单无向树，以及树上的一个允许在顶点上测量的量子游走协议，使得从任意顶点基态出发，该协议都以概率一终止并输出各分量等模的量子态？",
+          "title": "直径任意大的树能否实现概率式均匀混合？",
+          "value": "答案可以判定，在端点距离任意大的树上，能否利用测量使输出态在各顶点的探测概率完全相等。"
+        }
+      }
+    }
+  }
 }
